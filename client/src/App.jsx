@@ -3,15 +3,11 @@ import "./App.css";
 
 import HomePage from "./pages/HomePage.jsx";
 import ViewProductPage from "./pages/ViewProductPage.jsx";
+import { UserDataProvider } from "./Context/userData.jsx";
 
 function App() {
-  const userData = {
-    username: "John",
-    avatar: "https://placedog.net/100/100",
-    level: "platinum",
-  };
-
   return (
+    <UserDataProvider>
     <div className="App">
       <Router>
         <Routes>
@@ -20,6 +16,7 @@ function App() {
         </Routes>
       </Router>
     </div>
+    </UserDataProvider>
   );
 }
 
